@@ -2,6 +2,7 @@ const urlObj = new URL(window.location.toString());
 const domain = urlObj.hostname;
 const fullUrl = urlObj.href;
 const SERVIDORES = [
+  "https://music-downloader-bdng.onrender.com",
   "https://unknown.taila2a469.ts.net",
   "https://music-downloader-rifz.onrender.com",
   "https://music-downloader-1-du7y.onrender.com",
