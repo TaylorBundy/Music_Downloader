@@ -1,7 +1,9 @@
 const urlObj = new URL(window.location.toString());
 const domain = urlObj.hostname;
 const fullUrl = urlObj.href;
+const inputDestino = document.getElementById("destination");
 const SERVIDORES = [
+  "http://127.0.0.1:5000",
   "https://music-downloader-bdng.onrender.com",
   "https://unknown.taila2a469.ts.net",
   "https://music-downloader-rifz.onrender.com",
@@ -15,7 +17,7 @@ const servidorLocal =
   window.location.protocol === "file:" ||
   window.location.hostname === "127.0.0.1" ||
   window.location.hostname === "unknown" ||
-  window.location.hostname === "192.168.0.110" ||
+  window.location.hostname === "192.168.1.209" ||
   window.location.hostname === "localhost";
 
 let API_BASE = window.API_BASE || null;
@@ -24,6 +26,15 @@ let ACTIVE_API_BASE = API_BASE;
 const LOCAL_API_BASE = "http://127.0.0.1:5000";
 
 const REMOTE_API_BASE = "https://unknown.taila2a469.ts.net";
+
+inputDestino.addEventListener("input", function () {
+  const elValor = this.value;
+  const elNuevoValor = elValor.split("\\").join("/");
+  this.value = elNuevoValor;
+  console.log(this.value);
+  //this.value = this.value.replace(`\\`, "/");
+  //console.log(this.value.substring().index);
+});
 
 function detectarBackend() {
   const hostname = window.location.hostname;
@@ -428,7 +439,7 @@ startButton.addEventListener("click", async (event) => {
     }
     if (sies) {
       //await esLocal();
-      //ACTIVE_API_BASE = "http://127.0.0.1:5000";
+      ACTIVE_API_BASE = "http://127.0.0.1:5000";
       console.log(ACTIVE_API_BASE);
       //ACTIVE_API_BASE = "http://127.0.0.1:5000"; //API_BASE; //"http://127.0.0.1:5000";
       await detectarServidor();
