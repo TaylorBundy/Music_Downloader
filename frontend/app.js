@@ -451,7 +451,8 @@ startButton.addEventListener("click", async (event) => {
           body: formData,
         });
       } else {
-        ACTIVE_API_BASE = detectarBackend();
+        ACTIVE_API_BASE = "http://127.0.0.1:5000";
+        //ACTIVE_API_BASE = detectarBackend();
         //ACTIVE_API_BASE = API_BASE;
         await detectarServidor();
         //response = await fetch(`${ACTIVE_API_BASE}/download`, {
